@@ -32,9 +32,10 @@ export default function TopBar() {
       <div className="flex items-center gap-4">
         <Link 
           to="/dashboard" 
-          className="font-sans font-extrabold text-lg text-navy tracking-tight hover:text-amber transition-colors"
+          className="flex items-center gap-2.5 font-sans font-extrabold text-lg text-navy tracking-tight hover:text-amber transition-colors"
         >
-          TableZero
+          <img src="/favicon.svg" alt="TableZero Logo" className="w-6 h-6 object-contain" />
+          <span>TableZero</span>
         </Link>
         
         {isDbRoute && dbName && (

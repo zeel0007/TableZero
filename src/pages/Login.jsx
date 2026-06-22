@@ -31,8 +31,8 @@ export default function Login() {
   return (
     <div className="min-h-screen flex flex-col justify-center items-center px-4 relative select-none">
       {/* Background logo marker */}
-      <div className="absolute top-10 flex items-center gap-2 font-mono text-[#4A6FA5]/45 select-none pointer-events-none">
-        <Database size={24} />
+      <div className="absolute top-10 flex items-center gap-2.5 font-mono text-[#4A6FA5]/60 select-none pointer-events-none">
+        <img src="/favicon.svg" alt="TableZero Logo" className="w-8 h-8 object-contain filter brightness-95 opacity-85" />
         <span className="font-extrabold text-xl tracking-wider">TABLEZERO // DB_ENGINE</span>
       </div>
 
