@@ -1,0 +1,753 @@
+{
+  "schemas": {
+    "orders_db": [
+      {
+        "name": "users",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INT",
+            "isPK": true
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(255)",
+            "isPK": false
+          },
+          {
+            "name": "role",
+            "type": "VARCHAR(50)",
+            "isPK": false
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "isPK": false
+          }
+        ]
+      },
+      {
+        "name": "orders",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INT",
+            "isPK": true
+          },
+          {
+            "name": "user_id",
+            "type": "INT",
+            "isPK": false,
+            "isFK": true,
+            "fkRef": "users.id"
+          },
+          {
+            "name": "total_amount",
+            "type": "DECIMAL(10,2)",
+            "isPK": false
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(50)",
+            "isPK": false
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "isPK": false
+          }
+        ]
+      },
+      {
+        "name": "order_items",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INT",
+            "isPK": true
+          },
+          {
+            "name": "order_id",
+            "type": "INT",
+            "isPK": false,
+            "isFK": true,
+            "fkRef": "orders.id"
+          },
+          {
+            "name": "product_name",
+            "type": "VARCHAR(100)",
+            "isPK": false
+          },
+          {
+            "name": "price",
+            "type": "DECIMAL(10,2)",
+            "isPK": false
+          },
+          {
+            "name": "quantity",
+            "type": "INT",
+            "isPK": false
+          }
+        ]
+      }
+    ],
+    "analytics": [
+      {
+        "name": "events",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INT",
+            "isPK": true
+          },
+          {
+            "name": "event_name",
+            "type": "VARCHAR(100)",
+            "isPK": false
+          },
+          {
+            "name": "user_id",
+            "type": "INT",
+            "isPK": false
+          },
+          {
+            "name": "device_type",
+            "type": "VARCHAR(50)",
+            "isPK": false
+          },
+          {
+            "name": "timestamp",
+            "type": "TIMESTAMP",
+            "isPK": false
+          }
+        ]
+      },
+      {
+        "name": "page_views",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INT",
+            "isPK": true
+          },
+          {
+            "name": "url",
+            "type": "VARCHAR(500)",
+            "isPK": false
+          },
+          {
+            "name": "referrer",
+            "type": "VARCHAR(500)",
+            "isPK": false
+          },
+          {
+            "name": "duration_seconds",
+            "type": "INT",
+            "isPK": false
+          },
+          {
+            "name": "timestamp",
+            "type": "TIMESTAMP",
+            "isPK": false
+          }
+        ]
+      }
+    ],
+    "users_db": [
+      {
+        "name": "profiles",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INT",
+            "isPK": true
+          },
+          {
+            "name": "bio",
+            "type": "TEXT",
+            "isPK": false
+          },
+          {
+            "name": "avatar_url",
+            "type": "VARCHAR(255)",
+            "isPK": false
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "isPK": false
+          }
+        ]
+      },
+      {
+        "name": "credentials",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INT",
+            "isPK": true
+          },
+          {
+            "name": "password_hash",
+            "type": "VARCHAR(255)",
+            "isPK": false
+          },
+          {
+            "name": "salt",
+            "type": "VARCHAR(255)",
+            "isPK": false
+          },
+          {
+            "name": "last_changed",
+            "type": "TIMESTAMP",
+            "isPK": false
+          }
+        ]
+      }
+    ],
+    "logs": [
+      {
+        "name": "system_logs",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INT",
+            "isPK": true
+          },
+          {
+            "name": "level",
+            "type": "VARCHAR(20)",
+            "isPK": false
+          },
+          {
+            "name": "message",
+            "type": "TEXT",
+            "isPK": false
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "isPK": false
+          }
+        ]
+      }
+    ],
+    "mit": [
+      {
+        "name": "faculty",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INT",
+            "isPK": true,
+            "isFK": false,
+            "fkRef": null
+          },
+          {
+            "name": "Name",
+            "type": "VARCHAR(255)",
+            "isPK": false,
+            "isFK": false,
+            "fkRef": null
+          },
+          {
+            "name": "Dept",
+            "type": "VARCHAR(255)",
+            "isPK": false,
+            "isFK": false,
+            "fkRef": null
+          },
+          {
+            "name": "Salary",
+            "type": "VARCHAR(255)",
+            "isPK": false,
+            "isFK": false,
+            "fkRef": null
+          }
+        ]
+      },
+      {
+        "name": "student",
+        "columns": [
+          {
+            "name": "PRN",
+            "type": "INT",
+            "isPK": true,
+            "isFK": false,
+            "fkRef": null
+          },
+          {
+            "name": "Name",
+            "type": "VARCHAR(255)",
+            "isPK": false,
+            "isFK": false,
+            "fkRef": null
+          },
+          {
+            "name": "Stream",
+            "type": "VARCHAR(255)",
+            "isPK": false,
+            "isFK": false,
+            "fkRef": null
+          },
+          {
+            "name": "marks",
+            "type": "INT",
+            "isPK": false,
+            "isFK": false,
+            "fkRef": null
+          }
+        ]
+      },
+      {
+        "name": "dept",
+        "columns": [
+          {
+            "name": "stream",
+            "type": "VARCHAR(50)",
+            "isPK": false,
+            "isFK": false,
+            "fkRef": null
+          },
+          {
+            "name": "hod",
+            "type": "VARCHAR(100)",
+            "isPK": false,
+            "isFK": false,
+            "fkRef": null
+          },
+          {
+            "name": "rooms",
+            "type": "INT",
+            "isPK": false,
+            "isFK": false,
+            "fkRef": null
+          }
+        ]
+      }
+    ]
+  },
+  "tableData": {
+    "orders_db": {
+      "users": [
+        [
+          "1001",
+          "alpha@tablezero.dev",
+          "admin",
+          "2026-01-10 09:12:00"
+        ],
+        [
+          "1002",
+          "beta@tablezero.dev",
+          "editor",
+          "2026-02-14 12:20:00"
+        ],
+        [
+          "1003",
+          "gamma@tablezero.dev",
+          "viewer",
+          "2026-03-01 15:45:00"
+        ],
+        [
+          "1004",
+          "delta@tablezero.dev",
+          "viewer",
+          "2026-04-10 18:30:00"
+        ],
+        [
+          "1005",
+          "epsilon@tablezero.dev",
+          "editor",
+          "2026-05-22 10:00:00"
+        ]
+      ],
+      "orders": [
+        [
+          "101",
+          "1001",
+          "189.97",
+          "DELIVERED",
+          "2026-06-20 14:32:00"
+        ],
+        [
+          "102",
+          "1003",
+          "349.50",
+          "PROCESSING",
+          "2026-06-21 09:15:00"
+        ],
+        [
+          "103",
+          "1001",
+          "118.99",
+          "SHIPPED",
+          "2026-06-22 11:24:00"
+        ],
+        [
+          "104",
+          "1002",
+          "45.00",
+          "PENDING",
+          "2026-06-22 13:02:00"
+        ],
+        [
+          "105",
+          "1005",
+          "1250.00",
+          "DELIVERED",
+          "2026-06-18 16:45:00"
+        ]
+      ],
+      "order_items": [
+        [
+          "1",
+          "101",
+          "Mechanical Keyboard",
+          "149.99",
+          "1"
+        ],
+        [
+          "2",
+          "101",
+          "USB-C Cable (2m)",
+          "19.99",
+          "2"
+        ],
+        [
+          "3",
+          "102",
+          "Ergonomic Desk Chair",
+          "349.50",
+          "1"
+        ],
+        [
+          "4",
+          "103",
+          "Trackball Mouse",
+          "79.99",
+          "1"
+        ],
+        [
+          "5",
+          "103",
+          "Felt Desk Pad",
+          "39.00",
+          "1"
+        ]
+      ]
+    },
+    "analytics": {
+      "events": [
+        [
+          "201",
+          "login_success",
+          "1001",
+          "desktop",
+          "2026-06-22 14:00:00"
+        ],
+        [
+          "202",
+          "click_run_query",
+          "1001",
+          "desktop",
+          "2026-06-22 14:05:12"
+        ],
+        [
+          "203",
+          "logout",
+          "1005",
+          "mobile",
+          "2026-06-22 14:08:24"
+        ],
+        [
+          "204",
+          "click_new_database",
+          "1002",
+          "desktop",
+          "2026-06-22 14:10:00"
+        ],
+        [
+          "205",
+          "login_success",
+          "1003",
+          "tablet",
+          "2026-06-22 14:12:35"
+        ]
+      ],
+      "page_views": [
+        [
+          "501",
+          "/docs/intro",
+          "https://google.com",
+          "124",
+          "2026-06-22 14:02:11"
+        ],
+        [
+          "502",
+          "/dashboard",
+          "https://tablezero.dev/login",
+          "340",
+          "2026-06-22 14:05:00"
+        ],
+        [
+          "503",
+          "/pricing",
+          "https://twitter.com",
+          "45",
+          "2026-06-22 14:10:45"
+        ],
+        [
+          "504",
+          "/docs/faq",
+          "/docs/intro",
+          "92",
+          "2026-06-22 14:12:10"
+        ],
+        [
+          "505",
+          "/blog/release-v1",
+          "https://news.ycombinator.com",
+          "180",
+          "2026-06-22 14:15:00"
+        ]
+      ]
+    },
+    "users_db": {
+      "profiles": [
+        [
+          "1",
+          "Developer profile",
+          "https://api.dicebear.com/7.x/bottts/svg?seed=admin",
+          "2026-06-22 14:00:00"
+        ]
+      ],
+      "credentials": [
+        [
+          "1",
+          "pbkdf2_sha256$260000$hash",
+          "saltsalt",
+          "2026-06-22 14:00:00"
+        ]
+      ]
+    },
+    "logs": {
+      "system_logs": [
+        [
+          "8991",
+          "INFO",
+          "Database server started successfully",
+          "2026-06-22 08:00:00"
+        ],
+        [
+          "8992",
+          "WARNING",
+          "High memory consumption detected (84%)",
+          "2026-06-22 09:12:45"
+        ],
+        [
+          "8993",
+          "INFO",
+          "Connection pool established with client",
+          "2026-06-22 09:15:00"
+        ],
+        [
+          "8994",
+          "ERROR",
+          "Deadlock detected: txn 123 waiting on txn 456",
+          "2026-06-22 10:00:00"
+        ],
+        [
+          "8995",
+          "INFO",
+          "Transaction 456 resolved and aborted",
+          "2026-06-22 10:00:02"
+        ]
+      ]
+    },
+    "mit": {
+      "faculty": [],
+      "student": [
+        [
+          "1272250519",
+          "Zeel bhanderi",
+          "mca",
+          null
+        ],
+        [
+          "1001",
+          "Aarav Kumar",
+          "Computer Science",
+          null
+        ],
+        [
+          "1002",
+          "Priya Patel",
+          "Mechanical",
+          null
+        ],
+        [
+          "1003",
+          "Rohit Verma",
+          "Electronics",
+          null
+        ],
+        [
+          "1004",
+          "Sneha Kulkarni",
+          "Computer Science",
+          null
+        ],
+        [
+          "1005",
+          "Amit Desai",
+          "Civil",
+          null
+        ],
+        [
+          "1006",
+          "Neha Joshi",
+          "Computer Science",
+          null
+        ],
+        [
+          "1007",
+          "Karan Mehta",
+          "Mechanical",
+          null
+        ],
+        [
+          "1008",
+          "Pooja Nair",
+          "Electronics",
+          null
+        ],
+        [
+          "1009",
+          "Vishal Gupta",
+          "Civil",
+          null
+        ],
+        [
+          "1010",
+          "Ananya Singh",
+          "Computer Science",
+          null
+        ],
+        [
+          "1012",
+          "Test User",
+          "Mechanical",
+          null
+        ],
+        [
+          "1001",
+          "Aarav Sharma",
+          "Computer Science",
+          null
+        ],
+        [
+          "1002",
+          "Priya Patel",
+          "Mechanical",
+          null
+        ],
+        [
+          "1003",
+          "Rohit Verma",
+          "Electronics",
+          null
+        ],
+        [
+          "1004",
+          "Sneha Kulkarni",
+          "Computer Science",
+          null
+        ],
+        [
+          "1005",
+          "Amit Desai",
+          "Civil",
+          null
+        ],
+        [
+          "1006",
+          "Neha Joshi",
+          "Computer Science",
+          null
+        ],
+        [
+          "1007",
+          "Karan Mehta",
+          "Mechanical",
+          null
+        ],
+        [
+          "1008",
+          "Pooja Nair",
+          "Electronics",
+          null
+        ],
+        [
+          "1009",
+          "Vishal Gupta",
+          "Civil",
+          null
+        ],
+        [
+          "1010",
+          "Ananya Singh",
+          "Computer Science",
+          null
+        ],
+        [
+          "1012",
+          "Test User",
+          "Mechanical",
+          null
+        ]
+      ],
+      "dept": [
+        [
+          "Computer Science",
+          "Dr. Mehta",
+          "12"
+        ],
+        [
+          "Mechanical",
+          "Dr. Sharma",
+          "8"
+        ],
+        [
+          "Electronics",
+          "Dr. Patel",
+          "10"
+        ],
+        [
+          "Civil",
+          "Dr. Nair",
+          "6"
+        ],
+        [
+          "Computer Science",
+          "Dr. Mehta",
+          "12"
+        ],
+        [
+          "Mechanical",
+          "Dr. Sharma",
+          "8"
+        ],
+        [
+          "Electronics",
+          "Dr. Patel",
+          "10"
+        ],
+        [
+          "Civil",
+          "Dr. Nair",
+          "6"
+        ]
+      ]
+    }
+  }
+}
